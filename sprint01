@@ -1,0 +1,16 @@
+afrs_sprint01/
+  app.py
+  requirements.txt
+  README.md
+  Makefile
+  run.sh
+  static/
+    styles.css
+  templates/
+    base.html
+    index.html
+    register.html
+    login.html
+    search.html
+    bookings.html
+    admin_add_flight.html

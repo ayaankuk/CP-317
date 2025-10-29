@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AFRS – Sprint 01 Prototype</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header role="banner">
+    <h1>AFRS</h1>
+    <nav aria-label="Primary">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('search') }}">Search</a>
+      {% if user %}
+        <a href="{{ url_for('bookings') }}">My Bookings</a>
+        {% if user.role == 'admin' %}
+          <a href="{{ url_for('admin_add_flight') }}">Admin</a>
+        {% endif %}
+        <a href="{{ url_for('logout') }}">Logout</a>
+        <span class="user">Hi, {{ user.username }}</span>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flash" role="status" aria-live="polite">
+          {% for m in messages %}<li>{{ m }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <small>CP317 Sprint 01 Prototype</small>
+  </footer>
+</body>
+</html>

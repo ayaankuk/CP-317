@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Search Flights</h2>
+  <form method="post">
+    <div class="grid">
+      <label>Origin <input name="origin" placeholder="YYZ" required></label>
+      <label>Destination <input name="destination" placeholder="YVR" required></label>
+      <label>Depart Date <input type="date" name="depart_date" required></label>
+    </div>
+    <button type="submit">Search</button>
+  </form>
+</section>
+
+{% if results is not none %}
+<section class="card">
+  <h3>Results</h3>
+  {% if results %}
+  <table>
+    <thead>
+      <tr><th>Route</th><th>Date</th><th>Time</th><th>Seats</th><th>Price</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for f in results %}
+      <tr>
+        <td>{{ f.origin }} → {{ f.destination }}</td>
+        <td>{{ f.depart_date }}</td>
+        <td>{{ f.depart_time }}</td>
+        <td>{{ f.seats_available }}</td>
+        <td>${{ '%.2f'|format(f.price) }}</td>
+        <td>
+          <form method="post" action="{{ url_for('book', flight_id=f.id) }}">
+            <button type="submit">Book</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p>No flights found.</p>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

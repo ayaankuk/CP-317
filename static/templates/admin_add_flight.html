@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Add Flight</h2>
+  <form method="post">
+    <div class="grid">
+      <label>Origin <input name="origin" placeholder="YYZ" required></label>
+      <label>Destination <input name="destination" placeholder="YVR" required></label>
+      <label>Depart Date <input type="date" name="depart_date" required></label>
+      <label>Depart Time <input type="time" name="depart_time" required></label>
+      <label>Total Seats <input type="number" name="seats_total" min="1" value="150" required></label>
+      <label>Price <input type="number" name="price" min="0" step="0.01" value="199.00" required></label>
+    </div>
+    <button type="submit">Add Flight</button>
+  </form>
+</section>
+{% endblock %}
